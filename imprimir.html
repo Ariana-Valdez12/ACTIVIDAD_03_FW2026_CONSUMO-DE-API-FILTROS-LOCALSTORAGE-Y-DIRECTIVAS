@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Favoritos</title>
+<link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body onload="window.print()">
+
+<div class="container mt-5">
+    <h1 class="text-center border-bottom pb-3">
+        Reporte de Favoritos
+    </h1>
+
+    <table class="table table-bordered mt-4 text-center align-middle">
+        <thead class="table-success">
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Status</th>
+                <th>Especie</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-print"></tbody>
+    </table>
+</div>
+
+<script>
+const datos = JSON.parse(localStorage.getItem('FavoritosRickMorty'));
+const tabla = document.getElementById('tabla-print');
+
+if(datos){
+    datos.forEach(item =>{
+        tabla.innerHTML += `
+        <tr>
+            <td><img src="${item.image}" width="70"></td>
+            <td>${item.name}</td>
+            <td>${item.status}</td>
+            <td>${item.species}</td>
+        </tr>`;
+    });
+}
+</script>
+
+</body>
+</html>

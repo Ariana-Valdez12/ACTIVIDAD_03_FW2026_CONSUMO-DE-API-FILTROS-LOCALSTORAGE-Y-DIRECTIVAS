@@ -1,0 +1,16 @@
+body{
+    background-image: url('../image/fondo4.jpeg');
+    background-size: cover;      
+    background-position: center;  
+    background-repeat: no-repeat;
+    background-attachment: fixed;  /* Que no se mueva, uy quietoo */
+}
+
+.mb-4{
+    color: aliceblue;
+}
+
+.mt-4{
+    color: aliceblue;
+    background-color: rgb(66, 109, 95);
+}
